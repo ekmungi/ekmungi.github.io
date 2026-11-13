@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 470" style="min-width:500px" role="img" aria-labelledby="sg-today-title sg-today-desc" font-family="'Fira Sans', system-ui, sans-serif">
+  <title id="sg-today-title">Today, the daily brief</title>
+  <desc id="sg-today-desc">A drawing of the Today page with invented content. The left rail lists Today, Feed, Watch, Find papers, Sources, Profile, Settings and Help, with Today selected, and an Add link button at the bottom. The brief opens with the date and two lines on the day. Its sections follow in order: Top stories with two items, On your watch list, Worth knowing, Papers and Skim. Each item shows its headline and its sources, and the first story names two sources and one more. The brief ends with the line "You are caught up."</desc>
+
+  <!-- Window: drawn from the interface code of version 0.40.0, with invented headlines and organisations. -->
+  <rect width="500" height="470" fill="#f8f8f7"/>
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="#ffffff"/>
+  <path d="M 6 34 V 14 Q 6 6 14 6 H 486 Q 494 6 494 14 V 34 Z" fill="#efefed"/>
+  <text x="18" y="24" font-size="11" fill="#626366">Spyglass</text>
+  <line x1="6" y1="34.5" x2="494" y2="34.5" stroke="#dbdbd7"/>
+
+  <!-- Left rail, with Today selected. -->
+  <path d="M 6 35 H 106 V 464 H 14 Q 6 464 6 456 Z" fill="#f6f6f6"/>
+  <line x1="106.5" y1="35" x2="106.5" y2="464" stroke="#dbdbd7"/>
+  <rect x="12" y="48" width="88" height="20" rx="4" fill="#e2e2de"/>
+  <g font-size="11" fill="#2b2c2e">
+    <text x="20" y="62" font-weight="600">Today</text>
+    <text x="20" y="84">Feed</text>
+    <text x="20" y="106">Watch</text>
+    <text x="20" y="128">Find papers</text>
+    <text x="20" y="150">Sources</text>
+    <text x="20" y="172">Profile</text>
+    <text x="20" y="194">Settings</text>
+    <text x="20" y="216">Help</text>
+  </g>
+  <rect x="14" y="424" width="84" height="24" rx="4" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="56" y="440" font-size="11" fill="#2b2c2e" text-anchor="middle">+ Add link</text>
+
+  <!-- The masthead: the date and the opening lines. -->
+  <text x="124" y="60" font-size="11" fill="#626366">Tuesday 10 November</text>
+  <g font-size="13" fill="#2b2c2e">
+    <text x="124" y="82">Two model releases lead today, and a new</text>
+    <text x="124" y="99">benchmark tests how agents recover from errors.</text>
+  </g>
+
+  <!-- Sections in their fixed order. -->
+  <g font-size="10" font-weight="600" letter-spacing="0.08em" fill="#626366">
+    <text x="124" y="128">TOP STORIES</text>
+    <text x="124" y="226">ON YOUR WATCH LIST</text>
+    <text x="124" y="286">WORTH KNOWING</text>
+    <text x="124" y="346">PAPERS</text>
+    <text x="124" y="406">SKIM</text>
+  </g>
+  <g font-size="12.5" font-weight="500" fill="#2b2c2e">
+    <text x="124" y="148">Northwind Labs releases a small reasoning model</text>
+    <text x="124" y="186">A benchmark measures how agents recover from errors</text>
+    <text x="124" y="246">Halden AI opens a research office for agent safety</text>
+    <text x="124" y="306">Why long context still costs more than it should</text>
+    <text x="124" y="366">Sparse retrieval for long documents, revisited</text>
+  </g>
+  <g font-size="10.5" fill="#626366">
+    <text x="124" y="163">Northwind Labs blog · Lab Notes · +1</text>
+    <text x="124" y="201">The Model Letter</text>
+    <text x="124" y="261">Halden AI newsroom</text>
+    <text x="124" y="321">Lab Notes</text>
+    <text x="124" y="381">Paper</text>
+  </g>
+  <text x="124" y="424" font-size="12" fill="#2b2c2e">Notes from a workshop on agent evaluation</text>
+  <g stroke="#ececeb">
+    <line x1="124" y1="171.5" x2="482" y2="171.5"/>
+    <line x1="124" y1="209.5" x2="482" y2="209.5"/>
+    <line x1="124" y1="269.5" x2="482" y2="269.5"/>
+    <line x1="124" y1="329.5" x2="482" y2="329.5"/>
+    <line x1="124" y1="389.5" x2="482" y2="389.5"/>
+  </g>
+
+  <!-- The end of the brief. -->
+  <text x="303" y="448" font-size="12" fill="#4a5f86" text-anchor="middle" font-weight="500">You are caught up.</text>
+
+  <!-- Window outline last, so the border stays crisp over the fills. -->
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="none" stroke="#c4c5c1"/>
+</svg>

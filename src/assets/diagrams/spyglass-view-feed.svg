@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 470" style="min-width:500px" role="img" aria-labelledby="sg-feed-title sg-feed-desc" font-family="'Fira Sans', system-ui, sans-serif">
+  <title id="sg-feed-title">The Feed with the assistant</title>
+  <desc id="sg-feed-desc">A drawing of the Feed with invented content. Filter chips for sections, kinds, saved items and Missed sit above a search box. The list is split by day, under the headings "Today, 3 items" and "Yesterday, 4 items", and each item shows its headline and source. On the right, the assistant panel "Ask your feed" shows the question "Which agent frameworks added memory this week?" and an answer with the citation numbers 1, 2 and 3. Below the answer, the three cited items are listed by number, with a link "Show these in the Feed".</desc>
+
+  <!-- Window: drawn from the Feed and assistant code of version 0.40.0, with invented headlines and organisations. -->
+  <defs>
+    <clipPath id="sg-feed-composer">
+      <rect x="318" y="424" width="158" height="28"/>
+    </clipPath>
+  </defs>
+  <rect width="500" height="470" fill="#f8f8f7"/>
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="#ffffff"/>
+  <path d="M 6 34 V 14 Q 6 6 14 6 H 486 Q 494 6 494 14 V 34 Z" fill="#efefed"/>
+  <text x="18" y="24" font-size="11" fill="#626366">Spyglass</text>
+  <line x1="6" y1="34.5" x2="494" y2="34.5" stroke="#dbdbd7"/>
+
+  <!-- Feed heading, filter chips and search. -->
+  <text x="18" y="58" font-size="15" font-weight="600" fill="#2b2c2e">Feed</text>
+  <g fill="#ffffff" stroke="#c4c5c1">
+    <rect x="18" y="68" width="78" height="20" rx="10"/>
+    <rect x="100" y="68" width="62" height="20" rx="10"/>
+    <rect x="166" y="68" width="46" height="20" rx="10"/>
+    <rect x="216" y="68" width="76" height="20" rx="10"/>
+  </g>
+  <g font-size="10.5" fill="#2b2c2e">
+    <text x="28" y="82">All sections</text>
+    <text x="110" y="82">All kinds</text>
+    <text x="176" y="82">Saved</text>
+    <text x="226" y="82">Missed</text>
+  </g>
+  <rect x="266" y="72" width="20" height="12" rx="6" fill="#eef1f6"/>
+  <text x="276" y="81.5" font-size="9.5" fill="#4a5f86" text-anchor="middle">4</text>
+  <rect x="18" y="96" width="274" height="22" rx="4" fill="#ffffff" stroke="#c4c5c1"/>
+  <circle cx="30" cy="106" r="4" fill="none" stroke="#8b8c8f" stroke-width="1.2"/>
+  <path d="M 33 109 L 36.5 112.5" stroke="#8b8c8f" stroke-width="1.2"/>
+
+  <!-- Day headings and items. -->
+  <g font-size="11" fill="#2b2c2e" font-weight="600">
+    <text x="18" y="142">Today</text>
+    <text x="18" y="262">Yesterday</text>
+  </g>
+  <g font-size="11" fill="#626366">
+    <text x="54" y="142">3 items</text>
+    <text x="76" y="262">4 items</text>
+  </g>
+  <g font-size="11.5" font-weight="500" fill="#2b2c2e">
+    <text x="18" y="164">Northwind releases a small reasoning model</text>
+    <text x="18" y="198">Agents that keep a memory between sessions</text>
+    <text x="18" y="232">A memory layer for open agent frameworks</text>
+    <text x="18" y="284">Halden AI adds memory to its agent toolkit</text>
+    <text x="18" y="318">Why long context still costs too much</text>
+    <text x="18" y="352">Sparse retrieval for long documents</text>
+    <text x="18" y="386">Notes from a workshop on agent evaluation</text>
+  </g>
+  <g font-size="10" fill="#626366">
+    <text x="18" y="178">Northwind Labs blog</text>
+    <text x="18" y="212">The Model Letter</text>
+    <text x="18" y="246">Hacker News</text>
+    <text x="18" y="298">Halden AI newsroom</text>
+    <text x="18" y="332">Lab Notes</text>
+    <text x="18" y="366">Paper</text>
+    <text x="18" y="400">The Model Letter</text>
+  </g>
+  <g stroke="#ececeb">
+    <line x1="18" y1="184.5" x2="292" y2="184.5"/>
+    <line x1="18" y1="218.5" x2="292" y2="218.5"/>
+    <line x1="18" y1="304.5" x2="292" y2="304.5"/>
+    <line x1="18" y1="338.5" x2="292" y2="338.5"/>
+    <line x1="18" y1="372.5" x2="292" y2="372.5"/>
+  </g>
+
+  <!-- The assistant on the whole Feed. -->
+  <path d="M 306 35 H 494 V 456 Q 494 464 486 464 H 306 Z" fill="#fbfbfa"/>
+  <line x1="306.5" y1="35" x2="306.5" y2="464" stroke="#dbdbd7"/>
+  <text x="318" y="57" font-size="12" font-weight="600" fill="#2b2c2e">Ask your feed</text>
+  <rect x="338" y="70" width="144" height="36" rx="8" fill="#eef1f6"/>
+  <g font-size="10.5" fill="#2b2c2e" text-anchor="end">
+    <text x="474" y="85">Which agent frameworks</text>
+    <text x="474" y="99">added memory this week?</text>
+  </g>
+  <g font-size="10.5" fill="#2b2c2e">
+    <text x="318" y="128">Two frameworks added memory</text>
+    <text x="318" y="142">this week. Halden AI added it to</text>
+    <text x="318" y="156">its agent toolkit <tspan fill="#4a5f86" font-weight="600">[1]</tspan>, and an open</text>
+    <text x="318" y="170">framework gained a memory</text>
+    <text x="318" y="184">layer <tspan fill="#4a5f86" font-weight="600">[2]</tspan>. A newsletter compares</text>
+    <text x="318" y="198">the two approaches <tspan fill="#4a5f86" font-weight="600">[3]</tspan>.</text>
+  </g>
+
+  <!-- The cited items, by number. -->
+  <line x1="318" y1="214.5" x2="482" y2="214.5" stroke="#ececeb"/>
+  <g font-size="10" fill="#4a5f86" font-weight="600">
+    <text x="318" y="234">1</text>
+    <text x="318" y="254">2</text>
+    <text x="318" y="274">3</text>
+  </g>
+  <g font-size="10" fill="#2b2c2e">
+    <text x="330" y="234">Halden AI adds memory to its…</text>
+    <text x="330" y="254">A memory layer for open agent…</text>
+    <text x="330" y="274">Agents that keep a memory…</text>
+  </g>
+  <text x="318" y="300" font-size="10.5" fill="#4a5f86">Show these in the Feed</text>
+
+  <!-- The question box, its hint cut off by the box as on screen. -->
+  <rect x="318" y="424" width="164" height="28" rx="6" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="326" y="442" font-size="10.5" fill="#a3a4a6" clip-path="url(#sg-feed-composer)">Ask your feed, or describe what to find…</text>
+
+  <!-- Window outline last, so the border stays crisp over the fills. -->
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="none" stroke="#c4c5c1"/>
+</svg>
