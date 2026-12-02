@@ -3,7 +3,6 @@ title: "The evolution of the Folio viewer"
 date: 2026-12-02
 summary: "This post describes how the viewer in which I read and comment on the documents Claude Code writes for me has changed since its first version, why I redesigned its overview through four rounds of clickable mock-ups, and why it does not have an assistant yet."
 tags: ["Jeeves", "Claude Code", "AI", "documents"]
-draft: true
 ---
 
 When Claude Code writes a document for me, such as a brief, a report or a study guide, it does so through [Jeeves](/projects/jeeves/), the private Claude Code plugin that holds my working methods. The document is an HTML page, saved in a work folder together with the other documents of the same piece of work. The viewer is one more HTML file in that folder. It lists the documents on an overview page and opens each of them in a reading view, where I can select a passage and leave a comment on it. When I ask, Claude Code reads my comments, edits the page and answers each comment beside it. Folio is the name I gave to the look of these pages. This post follows the viewer from its first version to version 3.33.3, all of which I built with Claude Code.
