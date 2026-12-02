@@ -1,7 +1,7 @@
 ---
 title: "The evolution of the Folio viewer"
 date: 2026-12-02
-summary: "I read and comment on the documents Claude Code writes for me in a small HTML viewer. Its overview went through four rounds of clickable mock-ups before the redesign was built, and the viewer still has no assistant, because I have not worked out how an assistant would get its context."
+summary: "I read and comment on the documents Claude Code writes for me in an HTML viewer. Its overview went through four rounds of clickable mock-ups before the redesign was built, and the viewer still has no assistant, because I have not worked out how an assistant would get its context."
 tags: ["Jeeves", "Claude Code", "AI", "documents"]
 ---
 
@@ -25,13 +25,13 @@ The old overview listed every file as a card with a long title, a status label, 
 
 ## How the redesign was decided
 
-The redesign started with clickable mock-ups of a new overview, which Claude Code built with a layer for comments. I reviewed them the way I review any page, by clicking through them and commenting on what did not work, and Claude Code revised them from my comments. After four rounds I accepted the design. Claude Code then wrote the specification from the final mock-up, built the new overview with tests and released it as version 3.26.0. Rebuilding every overview page I keep with the new version showed that one grouping rule was too strict for dated copies of a file that carry no version number. A patch release fixed that rule.
+The redesign started with clickable mock-ups of a new overview, which Claude Code built with a layer for comments. I reviewed them the way I review any page, by clicking through them and commenting on what did not work, and Claude Code revised them from my comments. After four rounds the design was settled. Claude Code then wrote the specification from the final mock-up and built the new overview with tests, and it shipped in version 3.26.0. Rebuilding every overview page I keep with the new version showed that one grouping rule was too strict for dated copies of a file that carry no version number. A patch release fixed that rule.
 
 ## The new overview
 
 The new overview gives each document one row. The build step groups the versions of a document, either by matching titles or by file names that differ only in their date and version number. Each row shows the newest version, and the most recently edited document is at the top. Earlier versions fold away under their document, and a document whose every version is archived is listed in a closed section at the foot of the page. Each document has a short name, and the words that all the documents in the folder share become the page title. Under the name come the kind of document, its full summary and its file name.
 
-Because the file name is now on the overview and every fold is a standard HTML element, the browser's own search finds a file name and opens the fold that holds it. A document with open comments shows how many there are, and a document without any shows nothing. The status labels now appear only in the reading view. On the overview, the colour of each document's tile marks its kind. The build also lists the earlier versions that are not yet archived, so that Claude Code can move them to the archive.
+Because the file name is now on the overview and every fold is a standard HTML element, the browser's own search finds a file name and opens the fold that holds it. A document with open comments shows how many there are, and a document without any shows nothing. The overview no longer shows the status labels, which remain in the reading view. Each document's tile has a colour that marks its kind. The build also lists the earlier versions that are not yet archived, so that Claude Code can move them to the archive.
 
 <figure><a href="/images/posts/folio-viewer-overview-after.png"><img src="/images/posts/folio-viewer-overview-after.png" alt="The new overview page of the same work folder, titled Clinic Scheduler. A table has the columns Document, Version, Edited, Open comments and Other forms. Three rows list Launch Briefing at version 2, Interview Report at version 3 and Pricing Memo at version 1, each with its kind, its summary and its file name. Under the first two rows, closed folds read 1 earlier version and 2 earlier versions. A closed section at the foot is titled Archived documents, 1 document." loading="lazy"></a><figcaption>The current viewer built this overview of the same invented folder. Three rows replace six cards, the earlier versions fold under their documents, and the archived document sits in a closed section.</figcaption></figure>
 
