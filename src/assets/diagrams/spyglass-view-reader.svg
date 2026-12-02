@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 470" style="min-width:500px" role="img" aria-labelledby="sg-reader-title sg-reader-desc" font-family="'Fira Sans', system-ui, sans-serif">
+  <title id="sg-reader-title">The reader with the assistant</title>
+  <desc id="sg-reader-desc">A drawing of the reader with invented content. The top bar has a back button, a Save for later button and a menu for more actions. The article "Northwind Labs releases a small reasoning model" opens with a summary of three key points and a line headed "Why it matters to you", followed by the article text. On the right, the assistant panel shows the engine list set to OpenRouter and five quick actions: Explain, How is this relevant to me?, Draft message for colleagues, Draft LinkedIn post and Outline a blog post. Below them, the question "How is this relevant to me?" has a short answer, and a box at the bottom invites another question.</desc>
+
+  <!-- Window: drawn from the reader and assistant code of version 0.40.0, with an invented article. -->
+  <rect width="500" height="470" fill="#f8f8f7"/>
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="#ffffff"/>
+  <path d="M 6 34 V 14 Q 6 6 14 6 H 486 Q 494 6 494 14 V 34 Z" fill="#efefed"/>
+  <text x="18" y="24" font-size="11" fill="#626366">Spyglass</text>
+  <line x1="6" y1="34.5" x2="494" y2="34.5" stroke="#dbdbd7"/>
+
+  <!-- Reader top bar. -->
+  <!-- The back button is an icon. -->
+  <path d="M 28 48 L 22 54 L 28 60 M 22 54 H 34" fill="none" stroke="#626366" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="200" y="44" width="78" height="20" rx="4" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="239" y="58" font-size="10.5" fill="#2b2c2e" text-anchor="middle">Save for later</text>
+  <g fill="#626366">
+    <circle cx="286" cy="54" r="1.5"/>
+    <circle cx="291" cy="54" r="1.5"/>
+    <circle cx="296" cy="54" r="1.5"/>
+  </g>
+  <line x1="6" y1="72.5" x2="306" y2="72.5" stroke="#ececeb"/>
+
+  <!-- Article heading and the summary on top. -->
+  <g font-size="15" font-weight="600" fill="#2b2c2e">
+    <text x="18" y="96">Northwind Labs releases a small</text>
+    <text x="18" y="114">reasoning model</text>
+  </g>
+  <text x="18" y="131" font-size="10.5" fill="#626366">Northwind Labs blog</text>
+  <rect x="18" y="142" width="282" height="124" rx="6" fill="#f6f6f4"/>
+  <text x="30" y="160" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#626366">SUMMARY</text>
+  <g font-size="11" fill="#2b2c2e">
+    <text x="30" y="179">• Open weights, about 8 billion parameters.</text>
+    <text x="30" y="196">• Matches a larger model on two maths tests.</text>
+    <text x="30" y="213">• Runs on one consumer graphics card.</text>
+  </g>
+  <text x="30" y="236" font-size="10.5" font-weight="600" fill="#4a5f86">Why it matters to you</text>
+  <text x="30" y="253" font-size="11" fill="#2b2c2e">You follow small models for agent work.</text>
+
+  <!-- The article text, drawn as lines. -->
+  <text x="18" y="292" font-size="12" font-weight="600" fill="#2b2c2e">What changed</text>
+  <g fill="#e6e6e3">
+    <rect x="18" y="304" width="282" height="7" rx="3"/>
+    <rect x="18" y="318" width="270" height="7" rx="3"/>
+    <rect x="18" y="332" width="278" height="7" rx="3"/>
+    <rect x="18" y="346" width="190" height="7" rx="3"/>
+    <rect x="18" y="368" width="280" height="7" rx="3"/>
+    <rect x="18" y="382" width="262" height="7" rx="3"/>
+    <rect x="18" y="396" width="276" height="7" rx="3"/>
+    <rect x="18" y="410" width="236" height="7" rx="3"/>
+    <rect x="18" y="432" width="272" height="7" rx="3"/>
+    <rect x="18" y="446" width="150" height="7" rx="3"/>
+  </g>
+
+  <!-- Assistant panel. -->
+  <path d="M 306 35 H 494 V 456 Q 494 464 486 464 H 306 Z" fill="#fbfbfa"/>
+  <line x1="306.5" y1="35" x2="306.5" y2="464" stroke="#dbdbd7"/>
+  <text x="318" y="57" font-size="12" font-weight="600" fill="#2b2c2e">Assistant</text>
+  <rect x="318" y="68" width="164" height="22" rx="4" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="326" y="83" font-size="10.5" fill="#2b2c2e">OpenRouter</text>
+  <path d="M 468 77 L 472 81 L 476 77" fill="none" stroke="#626366" stroke-width="1.2"/>
+  <text x="318" y="110" font-size="10" fill="#626366">Quick actions</text>
+  <g fill="#ffffff" stroke="#c4c5c1">
+    <rect x="318" y="116" width="164" height="20" rx="10"/>
+    <rect x="318" y="140" width="164" height="20" rx="10"/>
+    <rect x="318" y="164" width="164" height="20" rx="10"/>
+    <rect x="318" y="188" width="164" height="20" rx="10"/>
+    <rect x="318" y="212" width="164" height="20" rx="10"/>
+  </g>
+  <g font-size="10.5" fill="#2b2c2e">
+    <text x="328" y="130">Explain</text>
+    <text x="328" y="154">How is this relevant to me?</text>
+    <text x="328" y="178">Draft message for colleagues</text>
+    <text x="328" y="202">Draft LinkedIn post</text>
+    <text x="328" y="226">Outline a blog post</text>
+  </g>
+
+  <!-- One question and its answer. -->
+  <rect x="338" y="248" width="144" height="22" rx="8" fill="#eef1f6"/>
+  <text x="474" y="263" font-size="10.5" fill="#2b2c2e" text-anchor="end">How is this relevant to me?</text>
+  <g font-size="10.5" fill="#2b2c2e">
+    <text x="318" y="292">Your profile lists small models</text>
+    <text x="318" y="306">for agents. This one runs on one</text>
+    <text x="318" y="320">graphics card, so you could try</text>
+    <text x="318" y="334">it on your own computer before</text>
+    <text x="318" y="348">you choose a hosted model for</text>
+    <text x="318" y="362">the next agent experiment.</text>
+  </g>
+
+  <!-- The question box. -->
+  <rect x="318" y="424" width="164" height="28" rx="6" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="326" y="442" font-size="10.5" fill="#a3a4a6">Ask the assistant</text>
+
+  <!-- Window outline last, so the border stays crisp over the fills. -->
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="none" stroke="#c4c5c1"/>
+</svg>

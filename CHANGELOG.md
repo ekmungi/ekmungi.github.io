@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.5.0] - 2026-11-05
+## [0.5.0] - 2026-12-02
 
 ### Added
 
@@ -14,6 +14,18 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Changed
 
 - The public allow-list `SITE.publicRepos` includes `face-detection-classification`, which is public on GitHub, so the site may link to it.
+## [0.4.11] - 2026-11-13
+
+### Changed
+
+- The Spyglass page describes version 0.40.0, which is public on GitHub. Spyglass is now a standalone research radar that runs on my computer and is used in a browser window: I choose the sources and write an interest profile, an AI model judges each item against the profile in two passes, and a short daily brief, a Feed, a reader with an assistant, Watch and Find papers show the result. The page has new sections on safety by design, on sending items in (including the browser extension) and on the optional hand-offs to Claude Code, a status section that names the limits, and the install steps from the Spyglass README. The status reads "Public on GitHub", and the page links to the repository, the release, the changelog, the README, the user guide and the privacy and safety description.
+- The Spyglass diagram is redrawn: the sources, the local service with two-pass judging, the brief, the reader and the assistant, the AI engine of my choice and the optional Claude Code session, with a dashed boundary for everything that leaves my computer.
+- The references now match what the page describes. The nearest-neighbour vote, the hosted reader service and their references are removed, because version 0.40.0 no longer uses the vote and keeps the reader service switched off by default. References for the openFDA device service and for hidden instructions in web pages are added.
+
+### Added
+
+- Four views of the Spyglass interface, drawn with invented data: the daily brief, the reader with the assistant, the assistant on the Feed with numbered citations, and the browser extension.
+- `spyglass` on the list of public repositories the site may link to.
 
 ## [0.4.10] - 2026-11-05
 

@@ -45,6 +45,7 @@ export const SITE: SiteData = {
     'notion-obsidian',
     'obsidian-vault-org',
     'face-detection-classification',
+    'spyglass',
   ],
 };
 

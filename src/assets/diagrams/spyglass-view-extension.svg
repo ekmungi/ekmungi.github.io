@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 470" style="min-width:500px" role="img" aria-labelledby="sg-ext-title sg-ext-desc" font-family="'Fira Sans', system-ui, sans-serif">
+  <title id="sg-ext-title">The browser extension</title>
+  <desc id="sg-ext-desc">A drawing of a browser window with an invented subscriber article, "How we evaluate agents that use tools", open on a page at news.example. The Send to Spyglass popup is open below the extension's button in the toolbar. It has a field "Note (optional)" holding the note "For my agent evaluation notes", a main button "Send this page", a second button "Send selected text" and a link to the settings.</desc>
+
+  <!-- Browser window with an invented page; the popup is drawn from the extension's popup page. -->
+  <rect width="500" height="470" fill="#f8f8f7"/>
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="#ffffff"/>
+  <path d="M 6 62 V 14 Q 6 6 14 6 H 486 Q 494 6 494 14 V 62 Z" fill="#efefed"/>
+  <!-- One tab, then the address bar and the toolbar buttons. -->
+  <path d="M 14 34 V 18 Q 14 12 20 12 H 168 Q 174 12 174 18 V 34 Z" fill="#ffffff"/>
+  <text x="24" y="27" font-size="10.5" fill="#2b2c2e">How we evaluate agents…</text>
+  <rect x="14" y="38" width="402" height="18" rx="9" fill="#ffffff" stroke="#dbdbd7"/>
+  <text x="26" y="51" font-size="10.5" fill="#626366">news.example/agents/evaluating-tool-use</text>
+  <!-- The extension's button, pressed while its popup is open. -->
+  <rect x="426" y="38" width="22" height="18" rx="4" fill="#e2e2de"/>
+  <circle cx="437" cy="47" r="5" fill="none" stroke="#4a5f86" stroke-width="1.4"/>
+  <path d="M 440.5 50.5 L 444 54" stroke="#4a5f86" stroke-width="1.4"/>
+  <path d="M 458 43 h 10 v 10 h -10 Z" fill="none" stroke="#8b8c8f" stroke-width="1.2"/>
+  <line x1="6" y1="62.5" x2="494" y2="62.5" stroke="#dbdbd7"/>
+
+  <!-- The article behind the popup. -->
+  <text x="28" y="92" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#a3a4a6">SUBSCRIBER ARTICLE</text>
+  <g font-size="18" font-weight="600" fill="#2b2c2e">
+    <text x="28" y="118">How we evaluate agents</text>
+    <text x="28" y="140">that use tools</text>
+  </g>
+  <g fill="#e6e6e3">
+    <rect x="28" y="162" width="200" height="7" rx="3"/>
+    <rect x="28" y="176" width="190" height="7" rx="3"/>
+    <rect x="28" y="190" width="196" height="7" rx="3"/>
+    <rect x="28" y="204" width="150" height="7" rx="3"/>
+    <rect x="28" y="226" width="198" height="7" rx="3"/>
+    <rect x="28" y="240" width="186" height="7" rx="3"/>
+    <rect x="28" y="254" width="194" height="7" rx="3"/>
+    <rect x="28" y="268" width="120" height="7" rx="3"/>
+    <rect x="28" y="290" width="200" height="7" rx="3"/>
+    <rect x="28" y="304" width="444" height="7" rx="3"/>
+    <rect x="28" y="318" width="430" height="7" rx="3"/>
+    <rect x="28" y="332" width="440" height="7" rx="3"/>
+    <rect x="28" y="346" width="300" height="7" rx="3"/>
+    <rect x="28" y="368" width="436" height="7" rx="3"/>
+    <rect x="28" y="382" width="420" height="7" rx="3"/>
+    <rect x="28" y="396" width="442" height="7" rx="3"/>
+    <rect x="28" y="410" width="260" height="7" rx="3"/>
+    <rect x="28" y="432" width="430" height="7" rx="3"/>
+  </g>
+
+  <!-- The popup, with a soft shadow. -->
+  <rect x="246" y="68" width="236" height="214" rx="8" fill="#3a3b3d" fill-opacity="0.08"/>
+  <rect x="244" y="66" width="236" height="212" rx="8" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="258" y="92" font-size="13" font-weight="600" fill="#2b2c2e">Send to Spyglass</text>
+  <text x="258" y="118" font-size="10.5" font-weight="500" fill="#2b2c2e">Note (optional)</text>
+  <rect x="258" y="126" width="208" height="46" rx="4" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="266" y="143" font-size="10.5" fill="#2b2c2e">For my agent evaluation notes</text>
+  <rect x="258" y="184" width="208" height="26" rx="4" fill="#4a5f86"/>
+  <text x="362" y="201" font-size="11" font-weight="500" fill="#ffffff" text-anchor="middle">Send this page</text>
+  <rect x="258" y="216" width="208" height="26" rx="4" fill="#ffffff" stroke="#c4c5c1"/>
+  <text x="362" y="233" font-size="11" fill="#2b2c2e" text-anchor="middle">Send selected text</text>
+  <text x="258" y="264" font-size="10" fill="#626366">Settings</text>
+
+  <!-- Window outline last, so the border stays crisp over the fills. -->
+  <rect x="6" y="6" width="488" height="458" rx="8" fill="none" stroke="#c4c5c1"/>
+</svg>
