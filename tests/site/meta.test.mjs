@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { parse } from 'node-html-parser';
-import { blogIsPublished, isDraft, readEntries, themesInOrder } from '../content-data.mjs';
+import { blogIsPublished, hasProjectPage, isDraft, readEntries, themesInOrder } from '../content-data.mjs';
 import { REPO_ROOT, allHtmlFiles, loadPage, tidy } from '../helpers.mjs';
 
 // The public address of the site, as astro.config.mjs sets it.
@@ -58,7 +58,7 @@ test('every page has one description and the four basic Open Graph tags, matchin
 test('posts, projects and research themes are described by their own summary', () => {
   const pages = [
     ...readEntries('posts').filter((entry) => !isDraft(entry)).map(({ id, data }) => [`/blog/${id}/`, data.summary]),
-    ...readEntries('projects').filter((entry) => !isDraft(entry)).map(({ id, data }) => [`/projects/${id}/`, data.summary]),
+    ...readEntries('projects').filter((entry) => !isDraft(entry) && hasProjectPage(entry)).map(({ id, data }) => [`/projects/${id}/`, data.summary]),
     ...themesInOrder().map(({ id, data }) => [`/profile/research/${id}/`, data.summary]),
   ];
   assert.ok(pages.length > 0);

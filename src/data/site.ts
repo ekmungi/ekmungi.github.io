@@ -44,6 +44,7 @@ export const SITE: SiteData = {
     'ai-meeting-notes',
     'notion-obsidian',
     'obsidian-vault-org',
+    'face-detection-classification',
   ],
 };
 

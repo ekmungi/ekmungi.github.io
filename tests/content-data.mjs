@@ -129,6 +129,24 @@ export function statusOf(data) {
 }
 
 /**
+ * Whether a project has a page of its own: it has none when it names a post, because its tile opens the post instead.
+ * @param {{ data: { post?: string } }} project - a project as read by readEntries.
+ * @returns {boolean} true when the build makes a page at /projects/<id>/ for it (in a build that shows it).
+ */
+export function hasProjectPage(project) {
+  return !project.data.post;
+}
+
+/**
+ * The address a project's tile leads to: the post the project names, or else the project's own page.
+ * @param {{ id: string, data: { post?: string } }} project - a project as read by readEntries.
+ * @returns {string} "/blog/<post>/" or "/projects/<id>/".
+ */
+export function projectAddress(project) {
+  return hasProjectPage(project) ? `/projects/${project.id}/` : `/blog/${project.data.post}/`;
+}
+
+/**
  * The research themes in profile order (their `order` field, lowest first).
  * @param {string} [contentDir] - the content folder; the real one by default.
  * @returns {object[]} the theme entries.

@@ -2,6 +2,19 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-11-05
+
+### Added
+
+- A project can open a blog post instead of a page of its own. The project names the post under `post:` by its file name in `src/content/posts`. Its tile on the projects page then opens the post, and no page is built at `/projects/<name>/`. The build fails, with a message that names the project and the post, when the post does not exist or when a published project names a draft post.
+- A picture with a caption in a post, written as a `<figure>` with a `<figcaption>`, fills the width of the text with rounded corners, and its caption is set smaller and grey below it.
+- Code in a post, written as a fenced block, is coloured at build time with a light theme that matches the page, in place of the default dark theme.
+- An equation in a post or a project page, written in LaTeX between `$` signs in a sentence or between `$$` lines on its own, is set at build time as MathML by KaTeX, so the page needs no script, stylesheet or font for it. An equation KaTeX cannot read stops the build with a message that names the equation and its file.
+
+### Changed
+
+- The public allow-list `SITE.publicRepos` includes `face-detection-classification`, which is public on GitHub, so the site may link to it.
+
 ## [0.4.10] - 2026-11-05
 
 ### Changed

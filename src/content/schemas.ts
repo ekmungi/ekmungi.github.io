@@ -86,6 +86,10 @@ const REPO_LINK = /^https:\/\/github\.com\/ekmungi\/([^/]+)\/?$/;
 // a ".." cannot lead the page to a file elsewhere.
 const DIAGRAM_FILE = /^[a-z0-9-]+\.svg$/;
 
+// The file name of a post, without .md: lower-case words (letters and digits) joined by single hyphens. It is the post's address under
+// /blog/, so a path, an extension or a ".." cannot lead the project's tile anywhere else.
+const POST_FILE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
 // A project's "How it works" diagram: the SVG file and the one line shown under it.
 const diagramField = z.object({
   file: z.string().regex(DIAGRAM_FILE, 'Name the diagram by its file in src/assets/diagrams: lower-case letters, digits and hyphens, ending in .svg.'),
@@ -163,6 +167,12 @@ export const projectSchema = z
     diagram: diagramField.optional(),
     views: z.array(viewField).default([]),
     references: z.array(referenceField).default([]),
+    // A post that tells the project's story. When it is set, the tile on /projects/ opens that post and the project has no page of its own.
+    // Whether the post exists and is published is checked when the projects page is built (see postLinkProblems in src/lib/projects.ts).
+    post: z
+      .string()
+      .regex(POST_FILE, 'Name the post by its file name in src/content/posts, without .md: lower-case words joined by hyphens.')
+      .optional(),
     draft: z.boolean().default(false),
     updates: z.array(z.object({ date: dateField, text: z.string() })).default([]),
   })

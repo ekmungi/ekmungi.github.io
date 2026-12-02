@@ -10,18 +10,19 @@ import PageHead from '../../../components/PageHead.astro';
 import PaperTitle from '../../../components/PaperTitle.astro';
 import { SITE } from '../../../data/site';
 import { isPublished } from '../../../lib/content';
-import { formatDay, sortUpdatesDesc, statusLabel } from '../../../lib/projects';
+import { formatDay, hasOwnPage, sortUpdatesDesc, statusLabel } from '../../../lib/projects';
 
 // Every diagram in src/assets/diagrams, read as text, so the SVG is placed in the page as drawn and its labels use the site's font.
 const DIAGRAMS = import.meta.glob<string>('../../../assets/diagrams/*.svg', { query: '?raw', import: 'default', eager: true });
 
 /**
  * Tell Astro which project pages to build: one per published file in src/content/projects, at /projects/<file name>/.
- * A draft project has no page in the production build, so its address does not exist there.
- * @returns one route per published project, carrying the project entry as a prop.
+ * A draft project has no page in the production build, so its address does not exist there. A project that names a post has no page
+ * in any build, because its tile opens the post instead.
+ * @returns one route per published project that has a page of its own, carrying the project entry as a prop.
  */
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', isPublished);
+  const projects = await getCollection('projects', (project) => isPublished(project) && hasOwnPage(project));
   return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 

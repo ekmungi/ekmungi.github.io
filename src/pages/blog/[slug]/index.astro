@@ -1,5 +1,6 @@
 ---
-// One post page: the title, the date, the tags as links and the post text, in a column of about 860 px.
+// One post page: the title, the date, the tags as links and the post text, in a column of about 860 px. Pictures with a caption in the
+// text are written as <figure> elements and styled here.
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Frame from '../../../components/Frame.astro';
@@ -102,10 +103,38 @@ const { title, date, summary, tags } = post.data;
     font-size: 0.9em;
   }
 
+  /* An equation on lines of its own (MathML set by the build) gets space above and below, so stacked equations do not touch, and
+     scrolls inside its own box when it is wider than the column. */
+  .post-body :global(math[display='block']) {
+    margin: 14px 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
   .post-body :global(img) {
     max-width: 100%;
     height: auto;
     border-radius: 10px;
+  }
+
+  /* A picture with a caption, written in the post as <figure><img ...><figcaption>...</figcaption></figure>. The figure keeps space
+     above and below and none at the sides, so the picture lines up with the text. */
+  .post-body :global(figure) {
+    margin: 26px 0;
+  }
+
+  /* The picture fills the text column; its rounded corners come from the rule for every picture above. */
+  .post-body :global(figure img) {
+    display: block;
+    width: 100%;
+  }
+
+  /* The caption is smaller and muted, as under the diagrams on the project pages. */
+  .post-body :global(figcaption) {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--muted);
   }
 
   .post-body :global(table) {

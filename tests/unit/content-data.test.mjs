@@ -7,9 +7,11 @@ import { join } from 'node:path';
 import { REPO_ROOT } from '../helpers.mjs';
 import {
   blogIsPublished,
+  hasProjectPage,
   photoExists,
   pillsOf,
   profileEntry,
+  projectAddress,
   readEntries,
   shownDay,
   sortByTitle,
@@ -96,6 +98,15 @@ test('shownDay writes a date as day, month name and year, and statusOf picks the
   assert.equal(statusOf({ repo: 'https://github.com/ekmungi/x', status: 'ignored' }), 'Public on GitHub');
   assert.equal(statusOf({ private: true, status: 'ignored' }), 'Code private');
   assert.equal(statusOf({ status: 'Planned' }), 'Planned');
+});
+
+test('a project that names a post has no page of its own and its tile leads to the post; any other project leads to its own page', () => {
+  const own = { id: 'tool', data: { title: 'Tool' } };
+  const linked = { id: 'study', data: { title: 'Study', post: 'long-article' } };
+  assert.equal(hasProjectPage(own), true);
+  assert.equal(projectAddress(own), '/projects/tool/');
+  assert.equal(hasProjectPage(linked), false);
+  assert.equal(projectAddress(linked), '/blog/long-article/');
 });
 
 test('markdown writes a front-matter block and a body, and fixtureOut names the fixture build folder', () => {

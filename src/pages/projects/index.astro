@@ -1,5 +1,6 @@
 ---
 // Projects page: a Research projects frame (only while a research project is published) and a Software projects frame, one tile per project. All text comes from src/content/projects.
+// A tile opens the project's own page, or the blog post the project names in its `post` field.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Frame from '../../components/Frame.astro';
@@ -7,10 +8,15 @@ import PageHead from '../../components/PageHead.astro';
 import Tile from '../../components/Tile.astro';
 import { SITE } from '../../data/site';
 import { isPublished } from '../../lib/content';
-import { sortByTitle, statusLabel } from '../../lib/projects';
+import { postLinkProblems, projectHref, sortByTitle, statusLabel } from '../../lib/projects';
+
+// Every project and every post, drafts included, so a tile that would lead to a post that cannot be opened stops every build the same way.
+const allProjects = await getCollection('projects');
+const problems = postLinkProblems(allProjects, await getCollection('posts'));
+if (problems.length > 0) throw new Error(problems.join('\n'));
 
 // Drafts are hidden in the production build; the test build shows them.
-const published = await getCollection('projects', isPublished);
+const published = allProjects.filter(isPublished);
 const research = sortByTitle(published.filter((project) => project.data.kind === 'research'));
 const software = sortByTitle(published.filter((project) => project.data.kind === 'software'));
 ---
@@ -24,7 +30,7 @@ const software = sortByTitle(published.filter((project) => project.data.kind ===
           <p>Experiments in Google Colab. Each page grows from the question to the plan to the results, with the notebook one click away.</p>
           <div class="tiles three">
             {research.map((project) => (
-              <Tile href={`/projects/${project.id}/`} title={project.data.title} meta={project.data.summary} badge={statusLabel(project.data)} accent={Boolean(project.data.repo)} />
+              <Tile href={projectHref(project)} title={project.data.title} meta={project.data.summary} badge={statusLabel(project.data)} accent={Boolean(project.data.repo)} />
             ))}
           </div>
         </Frame>
@@ -35,7 +41,7 @@ const software = sortByTitle(published.filter((project) => project.data.kind ===
       <div class="tiles three">
         {
           software.map((project) => (
-            <Tile href={`/projects/${project.id}/`} title={project.data.title} meta={project.data.summary} badge={statusLabel(project.data)} accent={Boolean(project.data.repo)} />
+            <Tile href={projectHref(project)} title={project.data.title} meta={project.data.summary} badge={statusLabel(project.data)} accent={Boolean(project.data.repo)} />
           ))
         }
       </div>

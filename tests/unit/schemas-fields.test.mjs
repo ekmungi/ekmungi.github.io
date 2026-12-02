@@ -1,4 +1,5 @@
-// Unit tests for src/content/schemas.ts: titles and summaries that must say something, and the language and translation of a paper title.
+// Unit tests for src/content/schemas.ts: titles and summaries that must say something, the optional parts of a project (diagram, notice,
+// views, the post it opens, references), and the language and translation of a paper title.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { postSchema, profileSchema, projectSchema, researchSchema } from '../../src/content/schemas.ts';
@@ -78,6 +79,18 @@ test('a project view names an SVG file in src/assets/diagrams and needs a captio
     const result = projectSchema.safeParse({ ...project, views: [{ file: 'x.svg', caption }] });
     assert.equal(result.success, false, JSON.stringify(caption));
     assert.match(messages(result), /view needs a caption/);
+  }
+});
+
+test('a project may name a post by its file name in src/content/posts, written as lower-case words joined by hyphens', () => {
+  assert.equal(projectSchema.parse(project).post, undefined);
+  for (const post of ['face-detection-and-identification', 'post', 'part-2']) {
+    assert.equal(projectSchema.parse({ ...project, post }).post, post);
+  }
+  for (const post of ['My-Post', 'my post', 'my_post', 'my-post.md', '../my-post', 'posts/my-post', '/blog/my-post/', '-my-post', 'my-post-', 'my--post', '']) {
+    const result = projectSchema.safeParse({ ...project, post });
+    assert.equal(result.success, false, JSON.stringify(post));
+    assert.match(messages(result), /src\/content\/posts/, JSON.stringify(post));
   }
 });
 
