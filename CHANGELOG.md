@@ -2,18 +2,30 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.5.0] - 2026-12-02
+## [0.5.0] - 2026-12-03
 
 ### Added
 
-- A project can open a blog post instead of a page of its own. The project names the post under `post:` by its file name in `src/content/posts`. Its tile on the projects page then opens the post, and no page is built at `/projects/<name>/`. The build fails, with a message that names the project and the post, when the post does not exist or when a published project names a draft post.
+- Each project's page at `/projects/<name>/` lists its blog posts, newest first, under a header with the project's name, summary, status and links. A post names its project under `project:`, and the Blog page, the tag pages and the post page show the project's name, linked to that page. The build fails when a post names a project that does not exist, or a draft project while the post is published.
+- A post about a project can show a warning box, dated updates, views of the interface, a "How it works" diagram and references, as the project pages did.
+- Two posts: "Spyglass 0.83: redesigned around what I follow", on the current public release of Spyglass, and "The evolution of the Folio viewer", on the viewer in which I read and comment on the documents Claude Code writes for me.
 - A picture with a caption in a post, written as a `<figure>` with a `<figcaption>`, fills the width of the text with rounded corners, and its caption is set smaller and grey below it.
 - Code in a post, written as a fenced block, is coloured at build time with a light theme that matches the page, in place of the default dark theme.
 - An equation in a post or a project page, written in LaTeX between `$` signs in a sentence or between `$$` lines on its own, is set at build time as MathML by KaTeX, so the page needs no script, stylesheet or font for it. An equation KaTeX cannot read stops the build with a message that names the equation and its file.
+- Tests for the layout on phones and tablets.
 
 ### Changed
 
+- The ten project pages are now blog posts, with their text unchanged. A project file holds only the fields of its header and its tile, and the build fails with a message to move any text, notice, updates, views, diagram or references into a post.
+- Diagrams and interface views scale to the width of the text. On a screen narrower than 860 pixels a link under each opens it at full size on a page of its own.
+- On phones and tablets the name, the footer link, the home page links and the paper titles are at least 44 pixels high to tap, and the tag pills, the tag frame and the main links have larger tap areas.
+- The Spyglass summary describes version 0.83.0.
 - The public allow-list `SITE.publicRepos` includes `face-detection-classification`, which is public on GitHub, so the site may link to it.
+
+### Fixed
+
+- Pictures, video, code blocks and tables no longer widen a page on a narrow screen.
+
 ## [0.4.11] - 2026-11-13
 
 ### Changed

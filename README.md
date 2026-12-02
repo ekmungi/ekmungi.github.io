@@ -36,6 +36,17 @@ The text of the post, written in Markdown.
 - Tags are free text. Every tag gets its own page at `/blog/tags/<tag>/`, so you do not register a tag anywhere.
 - Add `draft: true` to keep a post off the published pages. A draft shows in `npm run dev` and is left out of the production build.
 - A draft is not private. This repository is public, so anyone can read a committed draft on GitHub. Keep private or unfinished writing outside the repository until it may be read, and commit it only then.
+- A post can belong to a project. Name the project under `project:` by its file name in `src/content/projects`, without `.md`, for example `project: smart-search`. The post then appears on the project's page, and the Blog page, the tag pages and the post show the project's name, linked to that page. The build fails when the project does not exist, and when the post is published while the project is a draft.
+
+### A post about a project
+
+A post about a project can show the parts that project pages used to have, each set in the post's header:
+
+- A warning box above everything else, under `notice:` with a `title` and a `text`. Keep it for warnings the reader must not miss, such as the need for consent before recording.
+- Dated news under `updates:`. Each update is a `date` in `YYYY-MM-DD` form and a `text`.
+- A "How it works" diagram below the text. Put the SVG in `src/assets/diagrams/`, with a name of lower-case letters, digits and hyphens, and name it in the post with `diagram:`, giving its `file` (for example `smart-search.svg`) and a one-sentence `caption`. The SVG is placed in the page as drawn, so its labels use the site's font. It scales to the width of the text, and on a screen narrower than 860 pixels a link under it opens the drawing at full size on a page of its own. Give the SVG a `min-width` equal to its drawn width, because that sets the size of the full-size view. A diagram file the folder does not hold fails the build.
+- Views of the interface in a "What it looks like" frame, listed under `views:`. Each view has a `file` (an SVG in `src/assets/diagrams/`, named like a diagram) and a one-sentence `caption`. Draw each view 500 pixels wide with `min-width:500px`, so two fit side by side on a wide screen; on a narrow screen each view scales and gets the same full-size link as a diagram. Draw views from the project's code with invented names and data, so nothing personal shows.
+- The papers the project builds on, listed under `references:`. Each reference has a `title`, a `url` (required, for example a `https://doi.org/` or `https://arxiv.org/abs/` address), `authors`, a `source` (where and when it appeared, for example `SIGIR 2009`) and a `use` (one sentence on what the project takes from the paper). They are shown in a References frame at the end of the post, in the order written.
 
 ### Pictures in a post
 
@@ -65,19 +76,14 @@ summary: "One sentence about what it is."
 status: "Public on GitHub"
 repo: "https://github.com/ekmungi/smart-search"
 ---
-
-The text of the project page, written in Markdown.
 ```
 
 - `title`, `kind`, `summary` and `status` are required. `kind` is `research` or `software`. A title or summary of only spaces fails the build.
 - `repo` is optional and must have exactly the form `https://github.com/ekmungi/<name>`, with a repository from the public list described below.
 - A project whose code is not public sets `private: true` and has no `repo` link.
-- A research experiment can carry a `colab` link (a notebook on Colab) and a dated `updates` list: each update is a `date` in `YYYY-MM-DD` form and a `text`.
-- A project can show a "How it works" diagram below its text. Put the SVG in `src/assets/diagrams/`, with a name of lower-case letters, digits and hyphens, and name it in the project with `diagram:`, giving its `file` (for example `smart-search.svg`) and a one-sentence `caption`. The SVG is placed in the page as drawn, so its labels use the site's font. Give the SVG a `min-width` equal to its drawn width, so that on a phone it scrolls sideways inside its frame. A diagram file the folder does not hold fails the build.
-- A project can open with a warning box above everything else, set under `notice:` with a `title` and a `text`. Keep it for warnings the reader must not miss, such as the need for consent before recording.
-- A project can show views of its interface in a "What it looks like" frame, listed under `views:`. Each view has a `file` (an SVG in `src/assets/diagrams/`, named like a diagram) and a one-sentence `caption`. Draw each view 500 pixels wide with `min-width:500px`, so two fit side by side on a wide screen. Draw views from the project's code with invented names and data, so nothing personal shows.
-- A project can end with the papers it builds on, listed under `references:`. Each reference has a `title`, a `url` (required, for example a `https://doi.org/` or `https://arxiv.org/abs/` address), `authors`, a `source` (where and when it appeared, for example `SIGIR 2009`) and a `use` (one sentence on what the project takes from the paper). They are shown in a References frame at the end of the page, in the order written.
-- A project can open a blog post instead of a page of its own. Name the post under `post:` by its file name in `src/content/posts`, without `.md`, for example `post: my-new-post`. The project's tile on `/projects/` then opens `/blog/my-new-post/`, and no page is built at `/projects/<name>/`. The text, updates, views, diagram and references of the project file are then shown nowhere, so put them in the post. The build fails when the post does not exist, and when the project is published while the post is still a draft, because the published tile would then lead to a page that is not built. A draft project may name a draft post.
+- A research experiment can carry a `colab` link (a notebook on Colab).
+- A project's page at `/projects/<name>/` lists its posts, newest first, under a header with its title, summary, kind, status and links. Its tile on `/projects/` opens that page. Tell the project's story in posts that name it with `project:`.
+- A project file holds no text and no notice, updates, views, diagram or references. The build fails and says to move them into a post.
 - Add `draft: true` to keep the project off the published pages. As with posts, the file itself can still be read on GitHub once it is committed.
 
 Research themes on the profile page live in `src/content/research`, and the profile text itself is `src/content/profile/profile.md`. Their header fields are defined in `src/content/schemas.ts`, and the build tells you which field is wrong. A paper or publication whose title is not in English names its language with `lang` (for example `lang: fr`), so screen readers pronounce it correctly, and may give an English `translation`, which is shown after the title in brackets.

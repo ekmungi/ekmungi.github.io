@@ -3,9 +3,10 @@ title: "Spyglass 0.83: redesigned around what I follow"
 date: 2026-12-02
 summary: "I redesigned Spyglass, my personal research radar, so that it starts empty and reads only the sources I choose for each of my areas of interest. The installer, the daily brief and the security also changed between version 0.40 and version 0.83."
 tags: ["Spyglass", "AI", "research", "Claude Code"]
+project: spyglass
 ---
 
-Spyglass is a personal research radar that runs on my own computer. It reads the sources I follow for each of my areas of interest, has an AI model judge every new item, and shows the items worth reading in a short daily brief. Spyglass calls each of these items a story. It is free software, and its code is on [GitHub](https://github.com/ekmungi/spyglass). My [first write-up](/projects/spyglass/) described version 0.40.0. Claude Code wrote all 347 commits between that version and version 0.83.0 from what I asked for, and I reviewed the results. The [changelog](https://github.com/ekmungi/spyglass/blob/master/CHANGELOG.md) lists every change.
+Spyglass is a personal research radar that runs on my own computer. It reads the sources I follow for each of my areas of interest, has an AI model judge every new item, and shows the items worth reading in a short daily brief. Spyglass calls each of these items a story. It is free software, and its code is on [GitHub](https://github.com/ekmungi/spyglass). My [first write-up](/blog/spyglass/) described version 0.40.0. Claude Code wrote all 347 commits between that version and version 0.83.0 from what I asked for, and I reviewed the results. The [changelog](https://github.com/ekmungi/spyglass/blob/master/CHANGELOG.md) lists every change.
 
 ## How the goal changed
 
