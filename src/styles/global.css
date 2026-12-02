@@ -50,6 +50,25 @@ a:focus-visible {
   border-radius: 2px;
 }
 
+/* Pictures and video never run wider than their column, and code and tables scroll inside their own box, so no page scrolls
+   sideways on a phone. A page or a component with sizes of its own overrides these. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 /* Titles and frame text break inside a long word (a paper title, a URL) instead of forcing a sideways scroll. */
 h1,
 h2,

@@ -26,4 +26,14 @@ const year = new Date().getFullYear();
   .copy::after {
     content: ' ·';
   }
+
+  /* Phone and tablet widths: the privacy link is tall enough to tap. The negative margin keeps the footer's line where it was. */
+  @media (max-width: 860px) {
+    .foot a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-block: -13px;
+    }
+  }
 </style>

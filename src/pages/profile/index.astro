@@ -161,6 +161,16 @@ const glanceRows = [
     .glance.wide {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    /* A paper title is a link, so its lines get room to be tapped: the padding widens the link and the extra space keeps
+       one link's area clear of the next. The title is written by a component, so it is reached through :global. */
+    .publications :global(a) {
+      padding-block: 13px;
+    }
+
+    .publications li {
+      margin-bottom: 20px;
+    }
   }
 
   @media (max-width: 520px) {
