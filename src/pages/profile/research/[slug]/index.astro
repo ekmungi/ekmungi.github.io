@@ -66,4 +66,16 @@ const hasPapers = papers.length > 0;
   .papers li {
     margin-bottom: 8px;
   }
+
+  /* Phone and tablet widths: a paper title is a link, so its lines get room to be tapped, and the extra space keeps one link's
+     area clear of the next. The title is written by a component, so it is reached through :global. */
+  @media (max-width: 860px) {
+    .papers :global(a) {
+      padding-block: 13px;
+    }
+
+    .papers li {
+      margin-bottom: 20px;
+    }
+  }
 </style>

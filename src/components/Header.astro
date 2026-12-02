@@ -130,10 +130,24 @@ const items = navFor(page, await blogIsLive());
     display: block;
   }
 
+  /* Phone and tablet widths: the name is a link home, so it gets the height of a nav link and is easy to tap. */
+  @media (max-width: 860px) {
+    .brand {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
   /* Phone-width windows: the nav sits on its own row, the bar scrolls away instead of sticking, and a hint spans the width below the bar. */
   @media (max-width: 520px) {
     header.top {
       position: static;
+    }
+
+    /* The taller name and the nav rows already hold their own space, so the bar's padding shrinks to keep its height. */
+    .bar {
+      padding-block: 4px;
     }
 
     /* The nav is pulled left by one link padding so the first link's text lines up with the name; the basis grows by the same amount so it still spans the row. */
