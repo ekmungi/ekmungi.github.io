@@ -51,4 +51,22 @@ const pills = postTags(tags);
     border-color: var(--accent);
     text-decoration: none;
   }
+
+  /* On a phone the pill keeps its look, but an invisible area 9 px above and below it makes it 44 px high to tap. The wider gap between
+     rows keeps the areas of two rows from overlapping. */
+  @media (max-width: 860px) {
+    .pills {
+      row-gap: 18px;
+    }
+
+    .pill {
+      position: relative;
+    }
+
+    .pill::before {
+      content: '';
+      position: absolute;
+      inset: -9px -3px;
+    }
+  }
 </style>

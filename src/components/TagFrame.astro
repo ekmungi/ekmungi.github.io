@@ -94,13 +94,27 @@ const { tags, total, current } = Astro.props;
     text-underline-offset: 3px;
   }
 
-  /* On a narrow screen the frame moves above the posts (order: -1 puts it first in the single column) and stops sticking. */
+  /* On a narrow screen the frame moves above the posts (order: -1 puts it first in the single column) and stops sticking. Its tags wrap
+     into a row of chips, so the frame takes a few lines rather than the first screen, and each chip is 44 px high to tap. */
   @media (max-width: 860px) {
     .tagframe {
       order: -1;
       position: static;
       max-height: none;
       overflow-y: visible;
+    }
+
+    .tagframe ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tagframe a {
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--frame);
     }
   }
 </style>

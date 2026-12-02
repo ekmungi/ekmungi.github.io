@@ -1,0 +1,97 @@
+---
+// The page of one drawing of a post (a view of the interface or its "How it works" diagram), at /blog/<post>/<drawing file name>/. A post
+// scales each drawing to its text column, which on a phone makes small labels hard to read, so the link under each drawing opens this
+// page. Here the drawing keeps the width it was drawn at and scrolls sideways inside its box; the page sets the phone's viewport to the
+// screen width, which an SVG file opened on its own cannot do.
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Base from '../../../../layouts/Base.astro';
+import Frame from '../../../../components/Frame.astro';
+import PageHead from '../../../../components/PageHead.astro';
+import { SITE } from '../../../../data/site';
+import { isPublished } from '../../../../lib/content';
+import { diagramSvg } from '../../../../lib/diagrams';
+import { drawingHref } from '../../../../lib/projects';
+
+interface Drawing {
+  file: string;
+  caption: string;
+  // What the drawing is: a view of the interface or the "How it works" diagram, for the frame title and the build message.
+  kind: 'view' | 'diagram';
+}
+
+/**
+ * Tell Astro which drawing pages to build: one for each view and each diagram of a published post, at the address drawingHref gives.
+ * A draft post's drawings have no page in the production build, as the post itself has none.
+ * @returns one route per drawing, carrying the post and the drawing as props.
+ */
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', isPublished);
+  return posts.flatMap((post) => {
+    const drawings: Drawing[] = [
+      ...post.data.views.map((view) => ({ ...view, kind: 'view' as const })),
+      ...(post.data.diagram ? [{ ...post.data.diagram, kind: 'diagram' as const }] : []),
+    ];
+    // The address ends in the drawing's name, so the route parameter is the last part of drawingHref's address.
+    return drawings.map((drawing) => ({
+      params: { slug: post.id, drawing: drawingHref(post.id, drawing.file).split('/').at(-2) },
+      props: { post, drawing },
+    }));
+  });
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  drawing: Drawing;
+}
+
+const { post, drawing } = Astro.props;
+const svg = diagramSvg(drawing.file, post.id, drawing.kind);
+const heading = drawing.kind === 'diagram' ? 'How it works' : 'What it looks like';
+---
+
+<Base title={`${heading}: ${post.data.title} | ${SITE.name}`} page="blog" subpage description={drawing.caption} ogType="article">
+  <PageHead title={post.data.title} lede={drawing.caption}>
+    <p class="back"><a href={`/blog/${post.id}/`}>Back to the post</a></p>
+  </PageHead>
+  <div class="grid">
+    <Frame span={12} title={heading}>
+      <figure class="drawing">
+        <div class="drawing-scroll">
+          <Fragment set:html={svg} />
+        </div>
+      </figure>
+    </Frame>
+  </div>
+</Base>
+
+<style>
+  .back {
+    margin: 10px 0 0;
+  }
+
+  .drawing {
+    margin: 0;
+  }
+
+  /* The drawing keeps the width written in its SVG file (its min-width), so it shows at the size it was drawn. On a narrower screen it
+     scrolls sideways inside its box, never the page. Nothing here overrides that min-width, unlike on the post page. */
+  .drawing-scroll {
+    overflow-x: auto;
+  }
+
+  .drawing-scroll :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* On a phone the link back to the post is 44 px high, so it is easy to tap, as links are on the rest of the site. */
+  @media (max-width: 860px) {
+    .back a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
-// Display helpers for the projects pages: the status line, the A-to-Z order of projects, the order and date format of updates, and where a
-// project's tile leads, which is the post the project names when it names one.
+// Display helpers for the projects pages: the status line, the A-to-Z order of projects, the order and date format of updates, where a
+// project's tile leads, which posts belong to a project, and the check that every post names a project that exists.
+import { sortByDateDesc } from './content.ts';
 
 /** The project facts that decide the status line. */
 interface StatusFacts {
@@ -50,60 +51,83 @@ export function formatDay(date: Date): string {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
-/** The project facts that decide where its tile leads and whether it has a page of its own. */
-interface PostLinkFacts {
+/** The post facts the project helpers read. */
+interface ProjectPostFacts {
   id: string;
-  data: { post?: string; draft?: boolean };
+  data: { project?: string; draft?: boolean };
 }
 
-/** The post facts the check of a project's post reads. */
-interface PostFacts {
+/** The project facts the check of a post's project reads. */
+interface ProjectFacts {
   id: string;
   data: { draft?: boolean };
 }
 
 /**
- * Tell whether a project has a page of its own at /projects/<id>/. A project that names a post has none: its story is the post.
- * @param project - a project, or any object with an optional `data.post`.
- * @returns false when the project names a post, otherwise true.
+ * The address a project's tile leads to: the project's list of posts, for every project.
+ * @param project - the project's file name (`id`).
+ * @returns /projects/<id>/.
  */
-export function hasOwnPage(project: { data: { post?: string } }): boolean {
-  return project.data.post === undefined;
+export function projectHref(project: { id: string }): string {
+  return `/projects/${project.id}/`;
 }
 
 /**
- * The address a project's tile leads to.
- * @param project - the project's file name (`id`) and its optional `post`.
- * @returns /blog/<post>/ when the project names a post, otherwise /projects/<id>/.
+ * The address of the page that shows one drawing of a post (a view or its diagram) at its drawn width. The link under each drawing on a
+ * post page leads there, because on a phone the drawing in the post is scaled down to the text column.
+ * @param postId - the post's file name (`id`).
+ * @param file - the drawing's file name in src/assets/diagrams, such as "smart-search.svg".
+ * @returns /blog/<post>/<file name without .svg>/.
  */
-export function projectHref(project: { id: string; data: { post?: string } }): string {
-  const { post } = project.data;
-  return post === undefined ? `/projects/${project.id}/` : `/blog/${post}/`;
+export function drawingHref(postId: string, file: string): string {
+  return `/blog/${postId}/${file.replace(/\.svg$/, '')}/`;
 }
 
 /**
- * Find every project whose tile would lead to a post that cannot be opened.
- * Every project is checked, drafts included, so a wrong name fails every build the same way. A post that does not exist is always
- * a problem. A draft post is a problem only for a published project: the production build leaves the draft post out, so the published
- * tile would lead to a page that is not built. A draft project may name a draft post, because neither is in the production build.
- * @param projects - every project, drafts included; the list is not changed.
+ * The posts that belong to one project, newest first; posts of the same day are ordered by title A to Z, ignoring case.
+ * @param projectId - the project's file name, which its posts give in their `project` field.
+ * @param posts - posts, or any objects with `data.project`, `data.date` and `data.title`; the list is not changed.
+ * @returns a new array holding only the posts that name the project.
+ */
+export function postsOfProject<T extends { data: { project?: string; title: string; date: Date } }>(projectId: string, posts: readonly T[]): T[] {
+  return sortByDateDesc(posts.filter((post) => post.data.project === projectId));
+}
+
+/**
+ * Find every post that names a project its link cannot lead to.
+ * Every post is checked, drafts included, so a wrong name fails every build the same way. A project that does not exist is always a
+ * problem. A draft project is a problem only for a published post: the production build leaves the draft project out, so the post's link
+ * to its project would lead to a page that is not built. A draft post may name a draft project, because neither is in the production build.
  * @param posts - every post, drafts included; the list is not changed.
- * @returns one plain-English message per problem, in the order of the projects; empty when every named post can be opened.
+ * @param projects - every project, drafts included; the list is not changed.
+ * @returns one plain-English message per problem, in the order of the posts; empty when every named project can be opened.
  */
-export function postLinkProblems(projects: readonly PostLinkFacts[], posts: readonly PostFacts[]): string[] {
-  const postsById = new Map(posts.map((post) => [post.id, post]));
-  return projects.flatMap((project) => {
-    const name = project.data.post;
+export function projectLinkProblems(posts: readonly ProjectPostFacts[], projects: readonly ProjectFacts[]): string[] {
+  const projectsById = new Map(projects.map((project) => [project.id, project]));
+  return posts.flatMap((post) => {
+    const name = post.data.project;
     if (name === undefined) return [];
-    const post = postsById.get(name);
-    if (post === undefined) {
-      return [`The project "${project.id}" names the post "${name}", which is not in src/content/posts. Write the file name of a post there, without .md.`];
+    const project = projectsById.get(name);
+    if (project === undefined) {
+      return [`The post "${post.id}" names the project "${name}", which is not in src/content/projects. Write the file name of a project there, without .md.`];
     }
-    if (post.data.draft && !project.data.draft) {
+    if (project.data.draft && !post.data.draft) {
       return [
-        `The project "${project.id}" is published, but the post it names, "${name}", is a draft, so its tile would lead to a page that is not built. Publish the post, or mark the project draft: true.`,
+        `The post "${post.id}" is published, but the project it names, "${name}", is a draft, so its project link would lead to a page that is not built. Publish the project, or mark the post draft: true.`,
       ];
     }
     return [];
   });
+}
+
+/**
+ * Find every project file that still holds text below its front matter. A project has no page of its own any more: its story is told in
+ * its posts, so text left in a project file would never be shown. Stopping the build keeps such text from being lost without notice.
+ * @param projects - every project, drafts included, with the Markdown body as getCollection gives it; the list is not changed.
+ * @returns one plain-English message per project that holds text; empty when every project file is front matter only.
+ */
+export function projectTextProblems(projects: readonly { id: string; body?: string }[]): string[] {
+  return projects
+    .filter((project) => (project.body ?? '').trim() !== '')
+    .map((project) => `The project "${project.id}" still holds text, which no page shows. Move it into a post in src/content/posts that names the project.`);
 }

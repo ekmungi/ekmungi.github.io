@@ -74,12 +74,11 @@ test('a repo link must be exactly github.com/ekmungi/<name>: other owners, hosts
   }
 });
 
-test('a private project without a repo is valid; private defaults to false and updates to empty', () => {
+test('a private project without a repo is valid; private and draft default to false', () => {
   assert.equal(projectSchema.safeParse({ ...project, private: true }).success, true);
   const parsed = projectSchema.parse(project);
   assert.equal(parsed.private, false);
   assert.equal(parsed.draft, false);
-  assert.deepEqual(parsed.updates, []);
 });
 
 test('project kind must be research or software', () => {
@@ -87,14 +86,14 @@ test('project kind must be research or software', () => {
   assert.equal(projectSchema.safeParse({ ...project, kind: 'hobby' }).success, false);
 });
 
-test('colab must be a web address, and updates carry a date and text', () => {
+test('colab must be a web address, and the updates of a post carry a date and text', () => {
   assert.equal(projectSchema.safeParse({ ...project, colab: 'https://colab.research.google.com/drive/abc' }).success, true);
   assert.equal(projectSchema.safeParse({ ...project, colab: 'not a url' }).success, false);
   assert.equal(projectSchema.safeParse({ ...project, colab: 'javascript:alert(1)' }).success, false);
-  const parsed = projectSchema.parse({ ...project, updates: [{ date: '2026-10-01', text: 'Started' }] });
+  const parsed = postSchema.parse({ ...post, updates: [{ date: '2026-10-01', text: 'Started' }] });
   assert.ok(parsed.updates[0].date instanceof Date);
   assert.equal(parsed.updates[0].text, 'Started');
-  assert.equal(projectSchema.safeParse({ ...project, updates: [{ text: 'no date' }] }).success, false);
+  assert.equal(postSchema.safeParse({ ...post, updates: [{ text: 'no date' }] }).success, false);
 });
 
 const COLAB = 'https://colab.research.google.com';

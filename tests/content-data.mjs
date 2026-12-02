@@ -129,21 +129,23 @@ export function statusOf(data) {
 }
 
 /**
- * Whether a project has a page of its own: it has none when it names a post, because its tile opens the post instead.
- * @param {{ data: { post?: string } }} project - a project as read by readEntries.
- * @returns {boolean} true when the build makes a page at /projects/<id>/ for it (in a build that shows it).
+ * The address a project's tile leads to: the project's list of posts, for every project.
+ * @param {{ id: string }} project - a project as read by readEntries.
+ * @returns {string} "/projects/<id>/".
  */
-export function hasProjectPage(project) {
-  return !project.data.post;
+export function projectAddress(project) {
+  return `/projects/${project.id}/`;
 }
 
 /**
- * The address a project's tile leads to: the post the project names, or else the project's own page.
- * @param {{ id: string, data: { post?: string } }} project - a project as read by readEntries.
- * @returns {string} "/blog/<post>/" or "/projects/<id>/".
+ * The posts of one project as its list page must show them: the posts that name it in their `project` field, newest first, and posts of
+ * the same day by title A to Z.
+ * @param {string} projectId - the project's file name.
+ * @param {{ data: { project?: string, date: string, title: string } }[]} posts - posts as read by readEntries; not changed.
+ * @returns {object[]} a new, sorted array.
  */
-export function projectAddress(project) {
-  return hasProjectPage(project) ? `/projects/${project.id}/` : `/blog/${project.data.post}/`;
+export function projectPostsOf(projectId, posts) {
+  return sortPosts(posts.filter((post) => post.data.project === projectId));
 }
 
 /**

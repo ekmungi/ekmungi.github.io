@@ -3,6 +3,7 @@ title: "Studying face detection, identification and expression classification, p
 date: 2026-11-06
 summary: "The second of three posts on rebuilding face detection, identification and expression classification from published designs. This one explains alignment, face embeddings and the CosFace loss, how a gallery names people, and why thresholds learned on synthetic faces failed on real ones."
 tags: ["computer vision", "face recognition", "machine learning", "PyTorch"]
+project: face-detection-and-identification
 draft: true
 ---
 

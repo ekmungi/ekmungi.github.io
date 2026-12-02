@@ -3,6 +3,7 @@ title: "Learning to use Claude Code as a research partner"
 date: 2026-11-07
 summary: "Why I set out to use Claude Code as a research partner for learning new technology alongside a full-time job, what happened when I let it do all the work, and how I changed the way I use it. It introduces a three-part study of face detection, identification and expression classification."
 tags: ["Claude Code", "AI", "research", "face recognition"]
+project: face-detection-and-identification
 draft: true
 ---
 

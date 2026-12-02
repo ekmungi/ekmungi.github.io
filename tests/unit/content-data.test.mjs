@@ -7,11 +7,11 @@ import { join } from 'node:path';
 import { REPO_ROOT } from '../helpers.mjs';
 import {
   blogIsPublished,
-  hasProjectPage,
   photoExists,
   pillsOf,
   profileEntry,
   projectAddress,
+  projectPostsOf,
   readEntries,
   shownDay,
   sortByTitle,
@@ -100,13 +100,22 @@ test('shownDay writes a date as day, month name and year, and statusOf picks the
   assert.equal(statusOf({ status: 'Planned' }), 'Planned');
 });
 
-test('a project that names a post has no page of its own and its tile leads to the post; any other project leads to its own page', () => {
-  const own = { id: 'tool', data: { title: 'Tool' } };
-  const linked = { id: 'study', data: { title: 'Study', post: 'long-article' } };
-  assert.equal(hasProjectPage(own), true);
-  assert.equal(projectAddress(own), '/projects/tool/');
-  assert.equal(hasProjectPage(linked), false);
-  assert.equal(projectAddress(linked), '/blog/long-article/');
+test("every project's tile leads to its list page, even for a project file that still names a post", () => {
+  assert.equal(projectAddress({ id: 'tool', data: { title: 'Tool' } }), '/projects/tool/');
+  assert.equal(projectAddress({ id: 'study', data: { title: 'Study', post: 'long-article' } }), '/projects/study/');
+});
+
+test('projectPostsOf keeps the posts that name the project, newest first and posts of one day by title A to Z; the input is not changed', () => {
+  const posts = [
+    { id: 'b', data: { title: 'b', date: '2026-01-01', project: 'tool' } },
+    { id: 'other', data: { title: 'other', date: '2026-01-05', project: 'study' } },
+    { id: 'C', data: { title: 'C', date: '2026-01-02', project: 'tool' } },
+    { id: 'loose', data: { title: 'loose', date: '2026-01-09' } },
+    { id: 'a', data: { title: 'a', date: '2026-01-01', project: 'tool' } },
+  ];
+  assert.deepEqual(projectPostsOf('tool', posts).map(({ id }) => id), ['C', 'a', 'b']);
+  assert.deepEqual(projectPostsOf('none', posts), []);
+  assert.deepEqual(posts.map(({ id }) => id), ['b', 'other', 'C', 'loose', 'a']);
 });
 
 test('markdown writes a front-matter block and a body, and fixtureOut names the fixture build folder', () => {
