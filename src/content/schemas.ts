@@ -86,9 +86,9 @@ const REPO_LINK = /^https:\/\/github\.com\/ekmungi\/([^/]+)\/?$/;
 // a ".." cannot lead the page to a file elsewhere.
 const DIAGRAM_FILE = /^[a-z0-9-]+\.svg$/;
 
-// The file name of a post, without .md: lower-case words (letters and digits) joined by single hyphens. It is the post's address under
-// /blog/, so a path, an extension or a ".." cannot lead the project's tile anywhere else.
-const POST_FILE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// The file name of a post or a project, without .md: lower-case words (letters and digits) joined by single hyphens. It is the entry's
+// address under /blog/ or /projects/, so a path, an extension or a ".." cannot lead a link anywhere else.
+const ENTRY_FILE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // A project's "How it works" diagram: the SVG file and the one line shown under it.
 const diagramField = z.object({
@@ -135,7 +135,13 @@ function hostOf(url: string): string | null {
   }
 }
 
-/** A blog post: dated, summarised and tagged. Drafts are hidden from the public build. */
+// A dated note about a project, shown in the Updates frame of the post that tells the project's story.
+const updateField = z.object({ date: dateField, text: z.string() });
+
+/**
+ * A blog post: dated, summarised and tagged. Drafts are hidden from the public build. A post may belong to a project, and a post that tells
+ * a project's story may carry the parts its project page had: a notice, dated updates, views of the interface, a diagram and references.
+ */
 export const postSchema = z.object({
   title: filledText('post', 'title'),
   date: dateField,
@@ -144,8 +150,32 @@ export const postSchema = z.object({
   tags: z
     .array(z.string().refine((tag) => tagSlug(tag) !== '', 'A tag needs at least one a-z or 0-9 character, because its address is built from those.'))
     .min(1, 'A post needs at least one tag.'),
+  // The project the post belongs to, by its file name. Whether that project exists, and is published when the post is, is checked when the
+  // projects page is built (see projectLinkProblems in src/lib/projects.ts).
+  project: z
+    .string()
+    .regex(ENTRY_FILE, 'Name the project by its file name in src/content/projects, without .md: lower-case words joined by hyphens.')
+    .optional(),
+  notice: noticeField.optional(),
+  updates: z.array(updateField).default([]),
+  views: z.array(viewField).default([]),
+  diagram: diagramField.optional(),
+  references: z.array(referenceField).default([]),
   draft: z.boolean().default(false),
 });
+
+/**
+ * A field that a project file may no longer hold, because it moved to the post that tells the project's story.
+ * @param field - the field's name, for the message.
+ * @returns a schema that accepts only a missing field, and refuses any value with a message that says where the field goes.
+ */
+function movedToPost(field: string) {
+  return z
+    .never({
+      error: `The \`${field}\` field belongs in a post now: move it into the post in src/content/posts that tells the project's story, which names the project with \`project:\`.`,
+    })
+    .optional();
+}
 
 /**
  * A project, either a research experiment or software.
@@ -163,18 +193,17 @@ export const projectSchema = z
     repo: webUrl.optional(),
     private: z.boolean().default(false),
     colab: webUrl.optional(),
-    notice: noticeField.optional(),
-    diagram: diagramField.optional(),
-    views: z.array(viewField).default([]),
-    references: z.array(referenceField).default([]),
-    // A post that tells the project's story. When it is set, the tile on /projects/ opens that post and the project has no page of its own.
-    // Whether the post exists and is published is checked when the projects page is built (see postLinkProblems in src/lib/projects.ts).
-    post: z
-      .string()
-      .regex(POST_FILE, 'Name the post by its file name in src/content/posts, without .md: lower-case words joined by hyphens.')
-      .optional(),
+    // The parts of a former project page now belong to the post that tells the project's story. A project file that still holds one is
+    // refused with a message that says where it goes, rather than having the part silently dropped.
+    notice: movedToPost('notice'),
+    diagram: movedToPost('diagram'),
+    views: movedToPost('views'),
+    references: movedToPost('references'),
+    updates: movedToPost('updates'),
+    // Retired: a project's tile always opens its list of posts, and each post names its project. A project file that still names a post is
+    // refused with this message, rather than having the line silently ignored.
+    post: z.never({ error: 'The `post` field is retired: remove it, and name the project in each of its posts with `project:` instead.' }).optional(),
     draft: z.boolean().default(false),
-    updates: z.array(z.object({ date: dateField, text: z.string() })).default([]),
   })
   .superRefine((project, ctx) => {
     if (project.private && project.repo) {

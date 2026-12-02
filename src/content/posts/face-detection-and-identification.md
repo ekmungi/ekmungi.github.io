@@ -3,6 +3,7 @@ title: "Studying face detection, identification and expression classification, p
 date: 2026-11-06
 summary: "The first of three posts on a study of face detection, identification and expression classification. This one covers face detection: the data and its annotations, the models in use, how a small detector was chosen, trained and measured, and where it fails."
 tags: ["computer vision", "face recognition", "machine learning", "PyTorch"]
+project: face-detection-and-identification
 draft: true
 ---
 

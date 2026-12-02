@@ -1,6 +1,7 @@
 ---
 // Projects page: a Research projects frame (only while a research project is published) and a Software projects frame, one tile per project. All text comes from src/content/projects.
-// A tile opens the project's own page, or the blog post the project names in its `post` field.
+// A tile opens the project's list page, which shows the project's posts. Every build checks here that each post names a project it can link to,
+// and that no project file holds text, which no page would show.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Frame from '../../components/Frame.astro';
@@ -8,11 +9,13 @@ import PageHead from '../../components/PageHead.astro';
 import Tile from '../../components/Tile.astro';
 import { SITE } from '../../data/site';
 import { isPublished } from '../../lib/content';
-import { postLinkProblems, projectHref, sortByTitle, statusLabel } from '../../lib/projects';
+import { projectHref, projectLinkProblems, projectTextProblems, sortByTitle, statusLabel } from '../../lib/projects';
 
-// Every project and every post, drafts included, so a tile that would lead to a post that cannot be opened stops every build the same way.
+// Every project and every post, drafts included, so a post whose project link cannot be opened stops every build the same way. The post
+// pages run the same check before they are drawn, because Astro may build them before this page.
 const allProjects = await getCollection('projects');
-const problems = postLinkProblems(allProjects, await getCollection('posts'));
+// A project's story is told in its posts, so text left in a project file, for example after a page was moved into a post, stops the build too.
+const problems = [...projectLinkProblems(await getCollection('posts'), allProjects), ...projectTextProblems(allProjects)];
 if (problems.length > 0) throw new Error(problems.join('\n'));
 
 // Drafts are hidden in the production build; the test build shows them.

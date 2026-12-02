@@ -1,0 +1,254 @@
+---
+// The column of a post page: a warning box first when the post has a notice, then the post text (the slot), and below it, when the post has
+// them, the parts of a former project page: dated updates, views of the interface, the "How it works" diagram and the papers it builds on.
+import type { CollectionEntry } from 'astro:content';
+import Frame from './Frame.astro';
+import PaperTitle from './PaperTitle.astro';
+import { diagramSvg } from '../lib/diagrams';
+import { drawingHref, formatDay, sortUpdatesDesc } from '../lib/projects';
+
+interface Props {
+  // The post whose parts are drawn; its text is passed in the slot.
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { notice, updates, views, diagram, references } = post.data;
+
+const updatesNewestFirst = sortUpdatesDesc(updates);
+// Each drawing with its SVG, and the address of its own page, which the link under it opens on a narrow screen
+// (see src/pages/blog/[slug]/[drawing]/index.astro).
+const diagramDrawn = diagram && { ...diagram, svg: diagramSvg(diagram.file, post.id, 'diagram'), href: drawingHref(post.id, diagram.file) };
+const viewSvgs = views.map((view) => ({ ...view, svg: diagramSvg(view.file, post.id, 'view'), href: drawingHref(post.id, view.file) }));
+---
+
+<div class="stack">
+  {
+    notice && (
+      <aside class="notice" aria-labelledby="notice-title">
+        <svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.5 L22.5 21 H1.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M12 9 V14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="12" cy="17.8" r="1.3" fill="currentColor" />
+        </svg>
+        <div>
+          <h2 id="notice-title" class="notice-title">{notice.title}</h2>
+          <p>{notice.text}</p>
+        </div>
+      </aside>
+    )
+  }
+  <slot />
+  {
+    updatesNewestFirst.length > 0 && (
+      <Frame span={12} title="Updates">
+        <ul class="updates">
+          {updatesNewestFirst.map((update) => (
+            <li>
+              <time datetime={update.date.toISOString().slice(0, 10)}>{formatDay(update.date)}</time>
+              {' '}
+              <span>{update.text}</span>
+            </li>
+          ))}
+        </ul>
+      </Frame>
+    )
+  }
+  {
+    viewSvgs.length > 0 && (
+      <Frame span={12} title="What it looks like">
+        <div class="views">
+          {viewSvgs.map((view) => (
+            <figure class="view">
+              <div class="diagram-scroll">
+                <Fragment set:html={view.svg} />
+              </div>
+              <figcaption>{view.caption}</figcaption>
+              <a class="full-size" href={view.href}>Open this view at full size</a>
+            </figure>
+          ))}
+        </div>
+      </Frame>
+    )
+  }
+  {
+    diagramDrawn && (
+      <Frame span={12} title="How it works">
+        <figure class="diagram">
+          <div class="diagram-scroll">
+            <Fragment set:html={diagramDrawn.svg} />
+          </div>
+          <figcaption>{diagramDrawn.caption}</figcaption>
+          <a class="full-size" href={diagramDrawn.href}>Open the diagram at full size</a>
+        </figure>
+      </Frame>
+    )
+  }
+  {
+    references.length > 0 && (
+      <Frame span={12} title="References">
+        <ul class="references">
+          {references.map((paper) => (
+            <li>
+              <PaperTitle paper={paper} />
+              <span class="cite">{paper.authors} · {paper.source}</span>
+              <span class="use">{paper.use}</span>
+            </li>
+          ))}
+        </ul>
+      </Frame>
+    )
+  }
+</div>
+
+<style>
+  /* The warning box, the text and the frames below it stack in one column with the grid's gap between them. */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .updates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .updates li {
+    margin-bottom: 14px;
+  }
+
+  .updates time {
+    display: block;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* The warning box sits above everything else on the page, in the warning colours, with a large warning sign beside it. */
+  .notice {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-rule);
+    border-left-width: 8px;
+    border-radius: 14px;
+    padding: 24px 32px 24px 24px;
+  }
+
+  .notice-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    color: var(--warn-ink);
+  }
+
+  .notice-title {
+    margin: 4px 0 8px;
+    font-size: 23px;
+    color: var(--warn-ink);
+  }
+
+  .notice p {
+    margin: 0;
+    font-size: 18px;
+    color: var(--ink-strong);
+  }
+
+  /* On a wide screen the drawing is already large, so the link to the full-size drawing shows only on a narrow one. This rule must come
+     before the narrow-screen rules below: both have the same weight, so the later one wins. */
+  .full-size {
+    display: none;
+  }
+
+  /* On a phone the sign and the padding shrink, so the warning text keeps most of the width, and each drawing gets a link to its full-size
+     file, because scaled to the text width its smallest labels are too small to read. The link is 44 px high, so it is easy to tap. */
+  @media (max-width: 860px) {
+    .full-size {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 15px;
+    }
+
+    .notice {
+      gap: 12px;
+      padding: 18px 18px 18px 14px;
+    }
+
+    .notice-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .notice-title {
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .notice p {
+      font-size: 17px;
+    }
+  }
+
+  .diagram {
+    margin: 0;
+  }
+
+  /* A drawing scales to the width of the text at every screen width. Each SVG file sets its own min-width to its drawn width, so that
+     opened on its own it shows at full size; in the page that min-width is overridden, so the drawing never scrolls sideways. */
+  .diagram-scroll {
+    overflow-x: auto;
+  }
+
+  .diagram-scroll :global(svg) {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    height: auto;
+  }
+
+  .diagram figcaption,
+  .view figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* Views of the interface sit one to a row in a post: two 500-pixel columns and their gap need 1032 pixels, more than the post's text
+     column. A view stops growing at 640 pixels, and on a narrow screen it shrinks to the column's width. */
+  .views {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+    gap: 32px;
+  }
+
+  .view {
+    margin: 0;
+  }
+
+  .view .diagram-scroll :global(svg) {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* Each reference: the linked title, then who wrote it and where it appeared, then what the project takes from it. */
+  .references {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .references li {
+    margin-bottom: 16px;
+  }
+
+  .references .cite,
+  .references .use {
+    display: block;
+    font-size: 15px;
+    color: var(--muted);
+  }
+</style>

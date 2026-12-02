@@ -104,11 +104,11 @@ test('a post date is accepted as an ISO string or as a Date (the form a front-ma
   assert.equal(postSchema.parse({ ...post, date: new Date('2026-10-21T00:00:00Z') }).date.toISOString().slice(0, 10), '2026-10-21');
 });
 
-test('a project update with a blank, numeric or invalid date fails, and a valid one is accepted', () => {
+test('a post update with a blank, numeric or invalid date fails, and a valid one is accepted', () => {
   for (const date of [null, 0, 1792607297000, '', 'not a date']) {
-    assert.equal(projectSchema.safeParse({ ...project, updates: [{ date, text: 't' }] }).success, false, JSON.stringify(date));
+    assert.equal(postSchema.safeParse({ ...post, updates: [{ date, text: 't' }] }).success, false, JSON.stringify(date));
   }
-  assert.equal(projectSchema.safeParse({ ...project, updates: [{ date: '2026-10-21', text: 't' }] }).success, true);
+  assert.equal(postSchema.safeParse({ ...post, updates: [{ date: '2026-10-21', text: 't' }] }).success, true);
 });
 
 // ---- Fix round 2 ----
@@ -116,7 +116,7 @@ test('a project update with a blank, numeric or invalid date fails, and a valid 
 test('a date written as text must be exactly YYYY-MM-DD and a real calendar day; a Date is still accepted', () => {
   for (const date of ['0', 'October 21, 2026', '2026-10-21T00:00:00Z', '2026-2-1', '21/10/2026', '2026-02-31', '2026-13-01', ' 2026-10-21']) {
     assert.equal(postSchema.safeParse({ ...post, date }).success, false, date);
-    assert.equal(projectSchema.safeParse({ ...project, updates: [{ date, text: 't' }] }).success, false, `update ${date}`);
+    assert.equal(postSchema.safeParse({ ...post, updates: [{ date, text: 't' }] }).success, false, `update ${date}`);
   }
   assert.equal(postSchema.parse({ ...post, date: '2026-10-21' }).date.toISOString(), '2026-10-21T00:00:00.000Z');
   assert.equal(postSchema.parse({ ...post, date: '2028-02-29' }).date.toISOString(), '2028-02-29T00:00:00.000Z');

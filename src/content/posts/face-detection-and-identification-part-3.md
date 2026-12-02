@@ -3,6 +3,7 @@ title: "Studying face detection, identification and expression classification, p
 date: 2026-11-06
 summary: "The last of three posts on rebuilding face detection, identification and expression classification from published designs. This one covers what expression recognition is used for, why a face does not show what a person feels, how the classifier was trained and measured, and why I will probably drop it."
 tags: ["computer vision", "face recognition", "machine learning", "PyTorch"]
+project: face-detection-and-identification
 draft: true
 ---
 
